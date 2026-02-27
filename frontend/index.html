@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VoiceOps AI - Cisco CUBE Log Analyzer</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div>
+          <div class="brand-name">VoiceOps <span>AI</span></div>
+          <div class="brand-tag">Cisco CUBE Log Analyzer (MVP)</div>
+        </div>
+      </div>
+      <div class="config">
+        <label for="apiBase">API Base</label>
+        <input id="apiBase" type="text" />
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel">
+        <h2>Paste Cisco CUBE error log</h2>
+        <p class="hint">Tip: include the surrounding lines (before/after) and any <code>show dialplan</code> output if available.</p>
+        <textarea id="logText" placeholder="Paste here..." spellcheck="false"></textarea>
+
+        <div class="row">
+          <div class="col">
+            <label for="context">Optional context (CUCM/Webex/ITSP, number format expected, etc.)</label>
+            <textarea id="context" class="context" placeholder="Example: CUCM sends 10 digits; ITSP requires +1E164; outbound dial-peer uses server-group ITSP-SG" spellcheck="false"></textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="analyzeBtn">Analyze</button>
+          <button id="clearBtn" class="secondary">Clear</button>
+          <div id="status" class="status"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="resultsPanel">
+        <h2>Analysis</h2>
+        <div id="results" class="results">
+          <div class="empty">Run an analysis to see results here.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <strong>Note:</strong> This tool provides guidance and suggested troubleshooting steps. Validate changes in a safe test window.
+      </div>
+    </footer>
+  </div>
+
+  <script src="/static/config.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
